@@ -543,6 +543,11 @@ export default create({
       },
     },
 
+    planSelectionDisabled: {
+      scope: '[data-test-plan-selection-disabled]',
+      isPresent: isPresent(),
+    },
+
     selectedPlan: {
       scope: '.highlight-plan',
       isHighlighted: hasClass('highlight-plan'),
