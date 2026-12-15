@@ -10,11 +10,10 @@ export default Route.extend({
 
   activate() {
     if (this.storage.wizardStep > 0 && this.storage.wizardStep <= 3) {
-      if (this.storage.wizardStep == 1) {
-        this.router.transitionTo('account_activation');
-      } else {
-        this.router.transitionTo('account.repositories');
-      }
+      // v2 plan selection on signup is disabled: never force a redirect into
+      // account_activation, even for a stale wizardStep == 1 left over from
+      // before this change.
+      this.router.transitionTo('account.repositories');
       return this._super(...arguments);
     }
 
