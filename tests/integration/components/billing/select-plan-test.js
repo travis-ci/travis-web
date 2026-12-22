@@ -131,7 +131,7 @@ module('Integration | Component | billing-select-plan', function (hooks) {
     assert.dom('[data-test-current-plan-text').doesNotExist();
   });
 
-  test('plan selection is disabled and no plans are listed', async function (assert) {
+  test('warning text should be present when trial period is active', async function (assert) {
     this.subscription = { plan: { name: 'Standard Tier Plan', startingPrice: 3000, trialPlan: false, planType: 'hybrid annual' }, current_trial: {status: 'subscribed'}};
 
     await render(hbs`<Billing::SelectPlan
@@ -142,8 +142,7 @@ module('Integration | Component | billing-select-plan', function (hooks) {
       />`
     );
 
-    assert.dom('[data-test-plan-selection-disabled]').exists('A disabled notice should be shown instead of a plan list');
-    assert.dom('[data-test-billing-plan-choices]').doesNotExist('No plans should be listed for selection');
+    assert.dom('[data-test-warning-trial]').hasText('Selecting a plan will immediately end your current Free Trial Period', 'Warning text should be displayed when trial period for the plan is active');
   });
 
   test('trial should not be allowed if there is already an active trial period', function (assert) {

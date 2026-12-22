@@ -346,8 +346,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.billingDetails.text, 'address Olalubi city Lagos post code 10987 country Nigeria vat id 12345');
   });
 
-  // v2 plan selection is disabled: subscribing to a different plan is no longer possible.
-  skip('view billing on an expired stripe plan', async function (assert) {
+  test('view billing on an expired stripe plan', async function (assert) {
     this.subscription.status = 'expired';
 
     await profilePage.visit();
@@ -426,8 +425,7 @@ module('Acceptance | profile/billing', function (hooks) {
     await profilePage.visit();
     await profilePage.billing.visit();
 
-    // v2 plan selection is disabled: subscribing to a different plan is no longer offered.
-    assert.dom(profilePage.billing.changePlanResubscribe.scope).doesNotExist();
+    assert.dom(profilePage.billing.changePlanResubscribe.scope).hasTextContaining('Subscribe to different plan');
   });
 
   test('view billing on a canceled stripe plan', async function (assert) {
@@ -616,8 +614,7 @@ module('Acceptance | profile/billing', function (hooks) {
 
     assert.equal(profilePage.billing.plan.name, 'Small Business1 plan canceled github marketplace subscription');
     assert.equal(profilePage.billing.planMessage.text, 'Cancelled on June 19, 2018');
-    // v2 plan selection is disabled: subscribing to a different plan is no longer offered.
-    assert.dom(profilePage.billing.changePlanResubscribe.scope).doesNotExist();
+    assert.dom(profilePage.billing.changePlanResubscribe.scope).hasTextContaining('Subscribe to different plan');
   });
 
   test('view billing on a canceled marketplace plan', async function (assert) {
@@ -673,7 +670,8 @@ module('Acceptance | profile/billing', function (hooks) {
     await profilePage.visit();
     await profilePage.billing.visit();
 
-    assert.ok(profilePage.billing.planSelectionDisabled.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isVisible);
   });
 
   test('view billing tab when not subscribed and has subscription write permissions with active trial', async function (assert) {
@@ -689,7 +687,8 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.trial.openSourceMessage.heading, '5 concurrent jobs, free!');
     assert.equal(profilePage.billing.trial.openSourceMessage.body, 'We <3 open source! You will always get 3 free additional concurrent jobs for your open source projects.');
 
-    assert.ok(profilePage.billing.planSelectionDisabled.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isVisible);
   });
 
   test('view billing tab when there is no subscription and no write permissions', async function (assert) {
@@ -730,7 +729,8 @@ module('Acceptance | profile/billing', function (hooks) {
     await profilePage.accounts[1].visit();
     await profilePage.billing.visit();
 
-    assert.ok(profilePage.billing.planSelectionDisabled.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isVisible);
   });
 
   test('view billing tab when trial has not started', async function (assert) {
@@ -749,7 +749,8 @@ module('Acceptance | profile/billing', function (hooks) {
     await profilePage.visitOrganization({ name: 'org-login' });
     await profilePage.billing.visit();
 
-    assert.ok(profilePage.billing.planSelectionDisabled.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isPresent);
+    assert.ok(profilePage.billing.billingPlanChoices.isVisible);
   });
 
   test('view billing tab with no create subscription permissions', async function (assert) {
@@ -874,8 +875,7 @@ module('Acceptance | profile/billing', function (hooks) {
   });
 
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('view billing tab on educational account after subscribing to a plan', async function (assert) {
+  test('view billing tab on educational account after subscribing to a plan', async function (assert) {
     window.Stripe = StripeMock;
     let config = {
       mock: true,
@@ -972,8 +972,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.ok(profilePage.billing.annualInvitation.isHidden);
   });
 
-  // v2 plan selection is disabled: there is no longer a list of plans to select from.
-  skip('view billing tab shows correct selected plan', async function (assert) {
+  test('view billing tab shows correct selected plan', async function (assert) {
     this.subscription.destroy();
 
     await profilePage.visit();
@@ -992,8 +991,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.selectedPlanOverview.changePlan.text, 'Change plan');
   });
 
-  // v2 plan selection is disabled: the "Change Plan" button and plans selector no longer exist.
-  skip('view billing tab shows plans selector when change plan button is clicked ', async function (assert) {
+  test('view billing tab shows plans selector when change plan button is clicked ', async function (assert) {
     this.subscription.destroy();
 
     await profilePage.visit();
@@ -1015,8 +1013,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.ok(profilePage.billing.billingPlanChoices.isVisible);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('apply 10 dollars off coupon', async function (assert) {
+  test('apply 10 dollars off coupon', async function (assert) {
     window.Stripe = StripeMock;
     let config = {
       mock: true,
@@ -1069,8 +1066,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.selectedPlanOverview.price.text, `$${(this.defaultV2Plan.startingPrice / 100) - price}`);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('apply coupon value higher than price', async function (assert) {
+  test('apply coupon value higher than price', async function (assert) {
     this.subscription.destroy();
 
     window.Stripe = StripeMock;
@@ -1179,8 +1175,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.selectedPlanOverview.price.text, `$${price}`);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('apply invalid coupon', async function (assert) {
+  test('apply invalid coupon', async function (assert) {
     this.subscription.destroy();
 
     window.Stripe = StripeMock;
@@ -1240,8 +1235,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.selectedPlanOverview.price.text, `$${(this.defaultV2Plan.startingPrice / 100) - price}`);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('view billing tab when no individual subscription should fill form and transition to payment', async function (assert) {
+  test('view billing tab when no individual subscription should fill form and transition to payment', async function (assert) {
     window.Stripe = StripeMock;
     let config = {
       mock: true,
@@ -1299,8 +1293,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.plan.name, `${this.defaultV2Plan.name}`);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('view billing tab when no organization subscription should fill form and transition to payment', async function (assert) {
+  test('view billing tab when no organization subscription should fill form and transition to payment', async function (assert) {
     this.subscription.destroy();
 
     window.Stripe = StripeMock;
@@ -1370,8 +1363,7 @@ module('Acceptance | profile/billing', function (hooks) {
     assert.equal(profilePage.billing.plan.name, `${this.defaultV2Plan.name}`);
   });
 
-  // v2 plan selection is disabled: subscribing to a plan from the billing tab is no longer possible.
-  skip('create subscription with multiple emails', async function (assert) {
+  test('create subscription with multiple emails', async function (assert) {
     this.subscription.destroy();
 
     window.Stripe = StripeMock;
