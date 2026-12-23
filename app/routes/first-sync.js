@@ -39,8 +39,7 @@ export default SimpleLayoutRoute.extend({
         this.user.subscription ||
         this.user.accountSubscriptions.length > 0 ||
         this.user.accountv2Subscriptions.length > 0) return 'account';
-    // v2 plan selection on signup is disabled: users without a plan go
-    // straight into the app instead of being funneled into account_activation.
+    if (this.storage.wizardStep < 2 && !this.user.collaborator) return 'account_activation';
     if (this.storage.wizardStep >= 2 && this.storage.wizardStep <= 3) return 'account/repositories';
     return 'account';
   },

@@ -199,11 +199,16 @@ export default Component.extend({
     }
   }).drop(),
 
-  // v2 plan selection/switching is disabled: these are kept as no-ops so any
-  // remaining caller of the component's actions can't submit a plan change.
-  reactivatePlan() {},
+  reactivatePlan(plan, form) {
+    this.set('selectedPlan', plan);
+    this.set('isReactivation', true);
+    later(form.submit, 500);
+  },
 
-  selectAndSubmit() {},
+  selectAndSubmit(plan, form) {
+    this.set('selectedPlan', plan);
+    later(form.submit, 500);
+  },
 
   submitForm(form) {
     later(form.submit, 500);

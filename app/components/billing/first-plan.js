@@ -304,7 +304,7 @@ export default Component.extend({
       this.subscription.set('creditCardInfo', null);
     },
     changePlan() {
-      // v2 plan selection is disabled: no-op.
+      this.set('showPlansSelector', true);
     },
     closePlansModal() {
       this.set('showPlansSelector', false);

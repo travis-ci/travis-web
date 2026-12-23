@@ -26,9 +26,7 @@ export default SimpleLayoutRoute.extend({
   title: 'Travis CI - Select Plan',
 
   beforeModel() {
-    // v2 plan selection on signup is disabled: skip this page entirely,
-    // even for a direct/bookmarked navigation.
-    return this.router.transitionTo('account.repositories');
+    return this.stripe.load();
   },
   model() {
     this.wizardStateService.fetch.perform();
